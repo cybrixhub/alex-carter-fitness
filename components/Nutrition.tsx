@@ -113,7 +113,7 @@ export function Nutrition() {
               role="tablist"
               aria-label="Meals of the day"
               onKeyDown={onKeyDown}
-              className="relative z-10 grid grid-cols-4 border-b border-line"
+              className="relative z-10 grid grid-cols-2 gap-px border-b border-line bg-line sm:grid-cols-4"
             >
               {MEALS.map((m, i) => {
                 const selected = i === index;
@@ -130,12 +130,12 @@ export function Nutrition() {
                     aria-controls="meal-panel"
                     tabIndex={selected ? 0 : -1}
                     onClick={() => setIndex(i)}
-                    className={`relative px-2 py-5 text-left transition-colors md:px-10 md:py-6 ${
-                      i > 0 ? "border-l border-line" : ""
-                    } ${selected ? "text-ivory" : "text-ivory/50 hover:text-ivory/80"}`}
+                    className={`relative min-w-0 bg-ink px-5 py-4 text-left transition-colors sm:py-5 lg:px-10 lg:py-6 ${
+                      selected ? "text-ivory" : "text-ivory/50 hover:text-ivory/80"
+                    }`}
                   >
-                    <span className="eyebrow block !text-[0.58rem] text-sage-light md:!text-[0.66rem]">{m.time}</span>
-                    <span className="display-wide mt-2 block text-[0.8rem] md:text-[1.05rem]">{m.label}</span>
+                    <span className="eyebrow block !text-[0.6rem] text-sage-light md:!text-[0.66rem]">{m.time}</span>
+                    <span className="display-wide mt-2 block truncate text-[0.95rem] md:text-[1.05rem]">{m.label}</span>
                     {selected && (
                       <motion.span
                         layoutId="meal-indicator"

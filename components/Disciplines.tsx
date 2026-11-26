@@ -70,14 +70,14 @@ export function Disciplines() {
                       onPointerEnter={(e) => {
                         if (e.pointerType === "mouse") setActive(i);
                       }}
-                      className="group grid w-full grid-cols-[2.5rem_1fr_auto] items-center gap-4 py-5 text-left md:grid-cols-[4rem_1fr_auto] md:py-7"
+                      className="group grid w-full grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-3 py-5 text-left sm:grid-cols-[2.5rem_minmax(0,1fr)_auto] sm:gap-4 md:grid-cols-[4rem_minmax(0,1fr)_auto] md:py-7"
                     >
                       <span className={`eyebrow transition-colors ${isActive ? "text-lime" : "text-sage"}`}>
                         {d.index}
                       </span>
                       <span
-                        className={`display text-[clamp(1.9rem,4.4vw,4.1rem)] leading-[0.9] transition-[color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                          isActive ? "translate-x-2 text-lime" : "text-ivory/85 group-hover:text-ivory"
+                        className={`display text-[clamp(1.4rem,7.2vw,2.4rem)] leading-[0.92] md:text-[clamp(2.4rem,4.4vw,4.1rem)] transition-[color,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                          isActive ? "text-lime md:translate-x-2" : "text-ivory/85 group-hover:text-ivory"
                         }`}
                       >
                         {d.title}
@@ -107,7 +107,7 @@ export function Disciplines() {
                         transition={{ duration: 0.6, ease: EASE }}
                         className="overflow-hidden lg:hidden"
                       >
-                        <div className="grid gap-6 pb-8 pl-[calc(2.5rem+1rem)] md:grid-cols-[1fr_auto] md:pl-[calc(4rem+1rem)]">
+                        <div className="grid grid-cols-1 gap-6 pb-8 pl-0 sm:pl-[calc(2.5rem+1rem)] md:grid-cols-[minmax(0,1fr)_auto] md:pl-[calc(4rem+1rem)] [&>*]:min-w-0">
                           <div className="relative aspect-[16/11] overflow-hidden md:col-span-2">
                             <Image
                               src={d.image}

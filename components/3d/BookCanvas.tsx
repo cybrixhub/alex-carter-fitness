@@ -1,7 +1,7 @@
 "use client";
 
 import { ContactShadows, Environment, Float, Lightformer } from "@react-three/drei";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import {
   DoubleSide,
@@ -21,6 +21,18 @@ const BOARD = 0.032;
 const INSET = 0.045;
 
 type Pointer = { x: number; y: number; last: number };
+
+/** Drag-to-rotate state shared between DOM handlers and the render loop. */
+type Drag = {
+  active: boolean;
+  id: number;
+  x: number;
+  y: number;
+  yaw: number;
+  pitch: number;
+  vel: number;
+  last: number;
+};
 
 type Textures = {
   cover: Texture;
@@ -42,7 +54,8 @@ function useBookTextures() {
       const cover = makeCover(fonts);
       const spine = makeSpine(fonts);
       spine.center.set(0.5, 0.5);
-      spine.rotation = Math.PI / 2;
+      // Title runs top-to-bottom, as on English-language spines.
+      spine.rotation = -Math.PI / 2;
       made = {
         cover: cover.map,
         coverRough: cover.roughnessMap,
@@ -64,6 +77,60 @@ function useBookTextures() {
 function Book({ tex, pointer, reduced }: { tex: Textures; pointer: RefObject<Pointer>; reduced: boolean }) {
   const group = useRef<Group>(null);
   const intro = useRef(reduced ? 1 : 0);
+  const drag = useRef<Drag>({ active: false, id: -1, x: 0, y: 0, yaw: 0, pitch: 0, vel: 0, last: 0 });
+  const canvas = useThree((s) => s.gl.domElement);
+
+  // Drag (finger or mouse) to spin the book through a full 360°, with momentum.
+  useEffect(() => {
+    const el = canvas;
+    const d = drag.current;
+    const down = (e: PointerEvent) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      d.active = true;
+      d.id = e.pointerId;
+      d.x = e.clientX;
+      d.y = e.clientY;
+      d.vel = 0;
+      d.last = performance.now();
+      el.style.cursor = "grabbing";
+      try {
+        el.setPointerCapture(e.pointerId);
+      } catch {
+        // Capture can fail for synthetic or already-released pointers; dragging still works.
+      }
+    };
+    const move = (e: PointerEvent) => {
+      if (!d.active || e.pointerId !== d.id) return;
+      const perPx = (Math.PI * 2.4) / (el.clientWidth || 1); // full-width swipe ≈ 1.2 turns
+      const dx = e.clientX - d.x;
+      const dy = e.clientY - d.y;
+      d.x = e.clientX;
+      d.y = e.clientY;
+      d.yaw += dx * perPx;
+      d.vel = MathUtils.lerp(d.vel, dx * perPx, 0.5);
+      // Tilt only with a mouse; on touch, vertical gestures belong to page scrolling.
+      if (e.pointerType === "mouse") d.pitch = MathUtils.clamp(d.pitch + dy * perPx * 0.5, -0.5, 0.5);
+      d.last = performance.now();
+    };
+    const up = (e: PointerEvent) => {
+      if (e.pointerId !== d.id) return;
+      d.active = false;
+      d.last = performance.now();
+      el.style.cursor = "";
+    };
+    el.addEventListener("pointerdown", down);
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerup", up);
+    el.addEventListener("pointercancel", up);
+    el.addEventListener("lostpointercapture", up);
+    return () => {
+      el.removeEventListener("pointerdown", down);
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerup", up);
+      el.removeEventListener("pointercancel", up);
+      el.removeEventListener("lostpointercapture", up);
+    };
+  }, [canvas]);
 
   const mats = useMemo(() => {
     const board = new MeshStandardMaterial({ color: "#0d0f0d", roughness: 0.82 });
@@ -90,14 +157,35 @@ function Book({ tex, pointer, reduced }: { tex: Textures; pointer: RefObject<Poi
     const e = 1 - Math.pow(1 - intro.current, 3);
 
     const p = pointer.current;
-    const idle = !p || performance.now() - p.last > 2500;
-    const t = state.clock.elapsedTime;
-    const px = idle ? Math.sin(t * 0.45) * 0.55 : p.x;
-    const py = idle ? Math.sin(t * 0.3) * 0.25 : p.y;
+    const d = drag.current;
+    if (!p || !d) return;
+    const now = performance.now();
+    const step = Math.min(dt, 0.05) * 60;
 
-    const targetY = -0.42 + px * 0.6 - (1 - e) * 2.2;
-    const targetX = py * 0.2 + 0.04;
-    const k = reduced ? 20 : 3.5;
+    // Momentum after a flick, then ease home to the front cover when left alone.
+    if (!d.active) {
+      d.yaw += d.vel * step;
+      d.vel *= Math.pow(0.93, step);
+      if (Math.abs(d.vel) < 0.0005) d.vel = 0;
+      const quiet = now - Math.max(d.last, p.last);
+      if (d.vel === 0 && quiet > 3500) {
+        const home = Math.round(d.yaw / (Math.PI * 2)) * Math.PI * 2;
+        d.yaw = MathUtils.damp(d.yaw, home, 1.6, dt);
+        d.pitch = MathUtils.damp(d.pitch, 0, 1.6, dt);
+      }
+    }
+
+    const quiet = now - Math.max(d.last, p.last);
+    const idle = !d.active && quiet > 2500;
+    const t = state.clock.elapsedTime;
+    const hoverX = d.active ? 0 : p.x;
+    const hoverY = d.active ? 0 : p.y;
+    const px = idle ? Math.sin(t * 0.45) * 0.45 : hoverX;
+    const py = idle ? Math.sin(t * 0.3) * 0.2 : hoverY;
+
+    const targetY = -0.42 + d.yaw + px * 0.45 - (1 - e) * 2.2;
+    const targetX = d.pitch + py * 0.15 + 0.04;
+    const k = reduced ? 20 : d.active ? 14 : 4;
     g.rotation.y = MathUtils.damp(g.rotation.y, targetY, k, dt);
     g.rotation.x = MathUtils.damp(g.rotation.x, targetX, k, dt);
     g.position.y = -(1 - e) * 0.9;
@@ -165,7 +253,9 @@ export default function BookCanvas({
   }, []);
 
   return (
-    <div ref={wrap} className="absolute inset-0">
+    // touch-pan-y: vertical swipes keep scrolling the page, horizontal swipes spin the book.
+    <div ref={wrap} className="absolute inset-0 cursor-grab touch-pan-y select-none">
+
       <Canvas
         frameloop={active ? "always" : "never"}
         dpr={[1, 1.75]}

@@ -155,9 +155,6 @@ export function makeCover(f: Fonts) {
 export function makeBack(f: Fonts) {
   const { c, ctx } = canvas(W, H);
   cloth(ctx, W, H, INK);
-  // Mirror horizontally because the back face is viewed from behind.
-  ctx.translate(W, 0);
-  ctx.scale(-1, 1);
 
   ctx.fillStyle = LIME;
   ctx.font = `italic 400 64px ${f.serif}`;

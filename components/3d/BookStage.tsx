@@ -81,6 +81,17 @@ export function BookStage() {
           <BookCanvas active={visible} onReady={onReady} />
         </div>
       )}
+      <p
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-x-0 bottom-2 flex items-center justify-center gap-3 font-mono text-[0.62rem] uppercase tracking-[0.22em] text-ivory/55 transition-opacity duration-700 ${
+          ready ? "opacity-100" : "opacity-0"
+        }`}
+      >
+        <svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" strokeWidth="1.4">
+          <path d="M5 2 1 6l4 4M17 2l4 4-4 4M1 6h20" />
+        </svg>
+        Drag to rotate · 360°
+      </p>
       <span className="sr-only">
         A matte black hardcover book titled Built Different by Alex Carter, with electric lime lettering, rotating
         gently in a spotlight.

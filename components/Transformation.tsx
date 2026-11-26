@@ -69,8 +69,10 @@ export function Transformation() {
             <RevealLines
               className="mt-8"
               lines={[
-                <span key="1" id="transformation-title" className="display text-huge">Every transformation</span>,
-                <span key="2" className="display text-huge">
+                <span key="1" id="transformation-title" className="display text-huge lg:text-[clamp(3.4rem,5.6vw,6.25rem)]">
+                  Every transformation
+                </span>,
+                <span key="2" className="display text-huge lg:text-[clamp(3.4rem,5.6vw,6.25rem)]">
                   starts with a <span className="text-lime">decision.</span>
                 </span>,
               ]}

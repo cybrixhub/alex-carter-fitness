@@ -113,27 +113,31 @@ export function Navbar() {
       >
         <nav
           aria-label="Primary"
-          className="mx-auto flex h-[var(--nav-h)] max-w-[1600px] items-center justify-between gap-6 px-5 md:px-10"
+          className="mx-auto flex h-[var(--nav-h)] max-w-[1600px] items-center justify-between gap-3 px-4 sm:gap-6 sm:px-5 md:px-10"
         >
-          <a href="#top" className="group relative z-[60] flex items-center gap-3" aria-label="Alex Carter — home">
-            <span className="grid h-9 w-9 place-items-center bg-lime font-[family-name:var(--font-archivo)] text-[0.95rem] font-black text-ink [font-stretch:80%]">
+          <a
+            href="#top"
+            className="group relative z-[60] flex min-w-0 items-center gap-2.5 sm:gap-3"
+            aria-label="Alex Carter — home"
+          >
+            <span className="grid h-9 w-9 shrink-0 place-items-center bg-lime font-[family-name:var(--font-archivo)] text-[0.95rem] font-black text-ink [font-stretch:80%]">
               AC
             </span>
-            <span className="display-wide whitespace-nowrap text-[0.9rem] leading-none tracking-[0.04em]">
+            <span className="display-wide min-w-0 whitespace-nowrap text-[0.82rem] leading-none tracking-[0.04em] sm:text-[0.9rem]">
               Alex Carter
-              <span className="mt-1 block font-mono text-[0.58rem] font-normal tracking-[0.22em] text-sage-light">
+              <span className="mt-1 block font-mono text-[0.55rem] font-normal tracking-[0.14em] text-sage-light sm:text-[0.58rem] sm:tracking-[0.22em]">
                 Built Different
               </span>
             </span>
           </a>
 
-          <ul className="hidden items-center gap-7 lg:flex">
+          <ul className="hidden items-center gap-6 xl:flex 2xl:gap-8">
             {NAV_LINKS.map((l) => (
               <li key={l.href}>
                 <a
                   href={l.href}
                   aria-current={active === l.href ? "location" : undefined}
-                  className={`link-underline eyebrow !text-[0.66rem] pb-1 transition-colors ${
+                  className={`link-underline eyebrow whitespace-nowrap !text-[0.66rem] pb-1 transition-colors ${
                     active === l.href ? "text-lime" : "text-ivory/75 hover:text-ivory"
                   }`}
                 >
@@ -160,7 +164,7 @@ export function Navbar() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
-              className="relative z-[60] grid h-11 w-11 place-items-center border border-ivory/20 lg:hidden"
+              className="relative z-[60] grid h-11 w-11 shrink-0 place-items-center border border-ivory/20 xl:hidden"
             >
               <span className="relative block h-3 w-5" aria-hidden="true">
                 <span
@@ -187,7 +191,7 @@ export function Navbar() {
             role="dialog"
             aria-modal="true"
             aria-label="Site navigation"
-            className="grain fixed inset-0 z-40 flex flex-col bg-ink-2 px-5 pb-8 pt-[calc(var(--nav-h)+2rem)] lg:hidden"
+            className="grain fixed inset-0 z-40 flex flex-col bg-ink-2 px-5 pb-8 pt-[calc(var(--nav-h)+2rem)] xl:hidden"
             initial={{ clipPath: "inset(0% 0% 100% 0%)" }}
             animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
             exit={{ clipPath: "inset(0% 0% 100% 0%)" }}

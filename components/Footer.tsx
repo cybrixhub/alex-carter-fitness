@@ -37,7 +37,7 @@ export function Footer() {
     <footer className="relative overflow-hidden border-t border-line bg-ink" aria-labelledby="footer-title">
       <div className="mx-auto max-w-[1600px] px-5 pt-20 md:px-10 md:pt-28">
         <div className="grid gap-12 md:grid-cols-12 md:gap-8">
-          <div className="md:col-span-5">
+          <div className="md:col-span-12 lg:col-span-4">
             <h2 id="footer-title" className="display-wide text-[1.4rem] leading-none">
               Alex Carter
             </h2>
@@ -61,7 +61,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <nav aria-label="Footer" className="md:col-span-2">
+          <nav aria-label="Footer" className="md:col-span-4 lg:col-span-2">
             <p className="eyebrow text-sage">Navigate</p>
             <ul className="mt-5 space-y-2.5">
               {NAV_LINKS.map((l) => (
@@ -74,7 +74,7 @@ export function Footer() {
             </ul>
           </nav>
 
-          <div className="md:col-span-3">
+          <div className="md:col-span-4 lg:col-span-3">
             <p className="eyebrow text-sage">Disciplines</p>
             <ul className="mt-5 space-y-2.5">
               {DISCIPLINES.map((d) => (
@@ -87,7 +87,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="md:col-span-2">
+          <div className="md:col-span-4 lg:col-span-3">
             <p className="eyebrow text-sage">The book</p>
             <a href="#book" className="group mt-5 block">
               <span className="display block text-[2rem] leading-[0.9] text-lime transition-colors group-hover:text-ivory">
@@ -98,7 +98,7 @@ export function Footer() {
               <span className="mt-2 block text-[0.85rem] text-ivory/55">Read a sample →</span>
             </a>
             <p className="eyebrow mt-10 text-sage">Contact</p>
-            <a href="mailto:hello@builtdifferent.example" className="link-underline mt-4 inline-block text-[0.9rem] text-ivory/75 hover:text-ivory">
+            <a href="mailto:hello@builtdifferent.example" className="link-underline mt-4 inline-block break-words text-[0.9rem] text-ivory/75 hover:text-ivory">
               hello@builtdifferent.example
             </a>
           </div>

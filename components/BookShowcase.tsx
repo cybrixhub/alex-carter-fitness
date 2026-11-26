@@ -11,14 +11,6 @@ import { SectionLabel } from "./ui/SectionLabel";
 export function BookShowcase() {
   return (
     <section id="book" aria-labelledby="book-title" className="grain relative overflow-hidden bg-ink">
-      {/* Oversized background title */}
-      <p
-        aria-hidden="true"
-        className="display pointer-events-none absolute left-1/2 top-24 -translate-x-1/2 select-none whitespace-nowrap text-[30vw] leading-none text-ivory/[0.025]"
-      >
-        Built Different
-      </p>
-
       <div className="relative z-10 mx-auto max-w-[1600px] px-5 py-24 md:px-10 md:py-36">
         <div className="flex flex-wrap items-center justify-between gap-6">
           <SectionLabel index="08" label="The Featured Book" />
@@ -39,8 +31,12 @@ export function BookShowcase() {
             <RevealLines
               className="mt-5"
               lines={[
-                <span key="1" id="book-title" className="display text-giant text-lime">Built</span>,
-                <span key="2" className="display text-giant text-lime">Different</span>,
+                <span key="1" id="book-title" className="display text-giant text-lime lg:text-[clamp(4rem,7.2vw,9.5rem)]">
+                  Built
+                </span>,
+                <span key="2" className="display text-giant text-lime lg:text-[clamp(4rem,7.2vw,9.5rem)]">
+                  Different
+                </span>,
               ]}
             />
             <Reveal delay={0.15}>

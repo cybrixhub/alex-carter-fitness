@@ -62,7 +62,7 @@ export function Hero() {
 
       <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-[1600px] flex-col justify-end px-5 pb-7 pt-[calc(var(--nav-h)+1.5rem)] md:px-10 md:pb-8">
         {/* Intro block — sits top-left on desktop, under the headline on mobile */}
-        <div className="order-2 mt-6 max-w-md md:order-1 md:mb-auto md:mt-[5svh]">
+        <div className="order-2 mt-6 max-w-md md:order-1 md:mb-auto md:mt-[5svh] md:pb-10">
           <p className="fade-up eyebrow flex items-center gap-3 text-sage-light" style={delay(0.9)}>
             <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-lime" aria-hidden="true" />
             Human Performance Coach
@@ -88,7 +88,7 @@ export function Hero() {
 
         {/* Headline */}
         <HeroHeadline className="order-1 md:order-2">
-          <h1 id="hero-title" className="display text-[clamp(4.6rem,min(17.5vw,24svh),17.5rem)] leading-[0.8] max-md:text-[clamp(4.6rem,21vw,9rem)]">
+          <h1 id="hero-title" className="display text-[clamp(4.6rem,min(17.5vw,24svh),17.5rem)] leading-[0.8] max-md:text-[clamp(3.25rem,19.5vw,9rem)]">
             <span className="block overflow-hidden pb-[0.04em]">
               <span className="rise block" style={delay(0.35)}>
                 Built

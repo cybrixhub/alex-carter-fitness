@@ -56,7 +56,7 @@ export function FitnessJourney() {
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: -60 }}
           transition={{ duration: 0.7, ease: EASE }}
-          className="display pointer-events-none absolute -right-6 top-10 select-none text-[clamp(14rem,34vw,34rem)] leading-none text-outline opacity-[0.07]"
+          className="display pointer-events-none absolute -bottom-10 -right-6 hidden select-none text-[clamp(14rem,30vw,30rem)] leading-none text-outline opacity-[0.06] lg:block"
         >
           0{index + 1}
         </motion.span>
@@ -135,7 +135,7 @@ export function FitnessJourney() {
             role="tabpanel"
             aria-labelledby={`goal-tab-${goal.id}`}
             tabIndex={0}
-            className="relative border border-line bg-ink/60 p-6 md:p-10 lg:col-span-8"
+            className="relative border border-line bg-ink/90 p-5 sm:p-6 md:p-10 lg:col-span-8"
           >
             <AnimatePresence mode="wait">
               <motion.div

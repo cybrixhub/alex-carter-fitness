@@ -72,7 +72,7 @@ export function MartialArts() {
 
       {/* Strike words + layered imagery */}
       <div className="relative z-10 mt-10 md:mt-16">
-        <h2 id="martial-title" className="display relative z-0 text-[clamp(4.5rem,17vw,17rem)] leading-[0.82]">
+        <h2 id="martial-title" className="display relative z-0 text-[clamp(3.4rem,18vw,17rem)] leading-[0.82] md:text-[clamp(4.5rem,17vw,17rem)]">
           <span data-strike className="block whitespace-nowrap pl-[4vw] text-outline">
             Discipline.
           </span>
